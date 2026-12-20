@@ -2,6 +2,12 @@
 
 All notable changes to **NiteForge Manager** will be documented in this file.
 
+## [1.0.2] - 2026-12-20
+
+### Changed
+- Redesigned the sidebar catalog from full-width rows to a compact multi-column card grid (`375px` cards via `WrapPanel`) with plugin/theme icons for instant overview on widescreen monitors.
+- Improved button hierarchy: only available updates use the Forge Orange primary accent, uninstalled extensions use a clean blue `Install` button, and up-to-date extensions use a subtle dark `Reinstall` button.
+
 ## [1.0.1] - 2026-12-20
 
 ### Fixed

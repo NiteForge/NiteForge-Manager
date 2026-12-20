@@ -42,6 +42,52 @@
             </Setter>
         </Style>
 
+        <Style x:Key="NfActionBtn" TargetType="Button">
+            <Setter Property="Background" Value="#181D29" />
+            <Setter Property="Foreground" Value="#94A3B8" />
+            <Setter Property="BorderBrush" Value="#263044" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="12,5" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="7"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.88" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsUpdateAvailable}" Value="True">
+                    <Setter Property="Background" Value="#EA8024" />
+                    <Setter Property="Foreground" Value="#0B0D12" />
+                    <Setter Property="BorderBrush" Value="#EA8024" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Status}" Value="NotInstalled">
+                    <Setter Property="Background" Value="#1D4ED8" />
+                    <Setter Property="Foreground" Value="#FFFFFF" />
+                    <Setter Property="BorderBrush" Value="#2563EB" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
         <Style x:Key="NfPrimaryBtn" TargetType="Button">
             <Setter Property="Background" Value="#EA8024" />
             <Setter Property="Foreground" Value="#0B0D12" />
@@ -173,90 +219,131 @@
             </Border>
         </Grid>
 
-        <!-- Main Addon List -->
+        <!-- Main Addon Card Grid -->
         <Grid Grid.Row="2">
-            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,6,0">
                 <ItemsControl x:Name="AddonsList">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
                         <DataTemplate>
-                            <Border Background="#10141D" BorderBrush="#1F2736" BorderThickness="1" CornerRadius="8" Padding="16,14" Margin="0,0,0,10">
+                            <Border Width="375" MinHeight="148" CornerRadius="8" Padding="14,12" Margin="0,0,12,12">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="Background" Value="#10141D" />
+                                        <Setter Property="BorderBrush" Value="#1F2736" />
+                                        <Setter Property="BorderThickness" Value="1" />
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsUpdateAvailable}" Value="True">
+                                                <Setter Property="BorderBrush" Value="#EA8024" />
+                                                <Setter Property="Background" Value="#15171F" />
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+
                                 <Grid>
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="*" />
-                                        <ColumnDefinition Width="Auto" />
-                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
 
-                                    <!-- Left Info -->
-                                    <StackPanel Grid.Column="0" Margin="0,0,18,0">
-                                        <WrapPanel VerticalAlignment="Center" Margin="0,0,0,6">
-                                            <TextBlock Text="{Binding Name}" FontSize="15.5" FontWeight="Bold" Foreground="#F8FAFC" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                    <!-- Card Header: Icon + Name + Status Pill -->
+                                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
 
-                                            <!-- Status Pill -->
-                                            <Border CornerRadius="5" Padding="7,2" Margin="0,0,6,0" VerticalAlignment="Center">
-                                                <Border.Style>
-                                                    <Style TargetType="Border">
-                                                        <Setter Property="Background" Value="#1E2534" />
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding IsUpdateAvailable}" Value="True">
-                                                                <Setter Property="Background" Value="#3D220B" />
-                                                                <Setter Property="BorderBrush" Value="#EA8024" />
-                                                                <Setter Property="BorderThickness" Value="1" />
-                                                            </DataTrigger>
-                                                            <DataTrigger Binding="{Binding Status}" Value="UpToDate">
-                                                                <Setter Property="Background" Value="#0E2D22" />
-                                                                <Setter Property="BorderBrush" Value="#10B981" />
-                                                                <Setter Property="BorderThickness" Value="1" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </Border.Style>
-                                                <TextBlock Text="{Binding StatusBadgeText}" FontSize="10.5" FontWeight="Bold" Foreground="#F8FAFC" />
-                                            </Border>
+                                        <Border Grid.Column="0" Width="32" Height="32" CornerRadius="6" Background="#161B26" BorderBrush="#242E42" BorderThickness="1" Margin="0,0,10,0" ClipToBounds="True">
+                                            <Image Source="{Binding IconUrl}" Stretch="UniformToFill" />
+                                        </Border>
 
-                                            <!-- Type Tag -->
-                                            <Border Background="#181D29" BorderBrush="#263044" BorderThickness="1" CornerRadius="5" Padding="7,2" Margin="0,0,6,0" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Type}" FontSize="10.5" Foreground="#94A3B8" />
-                                            </Border>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,6,0">
+                                            <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="Bold" Foreground="#F8FAFC" TextTrimming="CharacterEllipsis" />
+                                            <StackPanel Orientation="Horizontal" Margin="0,1,0,0">
+                                                <TextBlock Text="{Binding VersionDisplay}" FontFamily="Consolas" FontSize="11.5" FontWeight="SemiBold" Foreground="#38BDF8" Margin="0,0,8,0" />
+                                                <TextBlock Text="{Binding FileSize}" FontFamily="Consolas" FontSize="11" Foreground="#64748B" />
+                                            </StackPanel>
+                                        </StackPanel>
 
-                                            <!-- Version Tag -->
-                                            <TextBlock Text="{Binding VersionDisplay}" FontFamily="Consolas" FontSize="12" FontWeight="SemiBold" Foreground="#38BDF8" VerticalAlignment="Center" Margin="4,0,8,0" />
-                                            <TextBlock Text="{Binding FileSize}" FontFamily="Consolas" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center" />
-                                        </WrapPanel>
+                                        <!-- Compact Status Pill -->
+                                        <Border Grid.Column="2" CornerRadius="5" Padding="6,2" VerticalAlignment="Top">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background" Value="#1E2534" />
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding IsUpdateAvailable}" Value="True">
+                                                            <Setter Property="Background" Value="#3D220B" />
+                                                            <Setter Property="BorderBrush" Value="#EA8024" />
+                                                            <Setter Property="BorderThickness" Value="1" />
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Status}" Value="UpToDate">
+                                                            <Setter Property="Background" Value="#0E2D22" />
+                                                            <Setter Property="BorderBrush" Value="#10B981" />
+                                                            <Setter Property="BorderThickness" Value="1" />
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding StatusBadgeText}" FontSize="9.5" FontWeight="Bold" Foreground="#F8FAFC" />
+                                        </Border>
+                                    </Grid>
 
-                                        <TextBlock Text="{Binding Description}" FontSize="13" Foreground="#CBD5E1" TextWrapping="Wrap" LineHeight="19" Margin="0,0,0,4" />
-
-                                        <TextBlock Text="{Binding LatestChangelogSummary}"
+                                    <!-- Card Body: Compact Description + Optional Progress -->
+                                    <StackPanel Grid.Row="1" Margin="0,0,0,10">
+                                        <TextBlock Text="{Binding Description}"
                                                    FontSize="12"
                                                    Foreground="#94A3B8"
+                                                   TextWrapping="Wrap"
+                                                   MaxHeight="36"
                                                    TextTrimming="CharacterEllipsis"
-                                                   Visibility="{Binding IsUpdateAvailable, Converter={StaticResource BoolToVis}}"
-                                                   Margin="0,2,0,0" />
+                                                   LineHeight="17" />
 
-                                        <!-- Download Progress -->
-                                        <StackPanel Margin="0,8,0,0" Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}">
-                                            <ProgressBar Value="{Binding DownloadProgress}" Minimum="0" Maximum="100" Height="6" Foreground="#EA8024" Background="#1C2230" BorderThickness="0" />
-                                        </StackPanel>
+                                        <ProgressBar Value="{Binding DownloadProgress}"
+                                                     Minimum="0" Maximum="100" Height="4"
+                                                     Foreground="#EA8024" Background="#1C2230" BorderThickness="0"
+                                                     Margin="0,6,0,0"
+                                                     Visibility="{Binding IsBusy, Converter={StaticResource BoolToVis}}" />
+
                                         <TextBlock Text="{Binding StatusMessage}"
-                                                   FontSize="11.5"
+                                                   FontSize="11"
                                                    Foreground="#38BDF8"
+                                                   TextTrimming="CharacterEllipsis"
                                                    Margin="0,4,0,0"
                                                    Visibility="{Binding HasStatusMessage, Converter={StaticResource BoolToVis}}" />
                                     </StackPanel>
 
-                                    <!-- Right Actions -->
-                                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                                        <Button Content="GitHub"
-                                                Style="{StaticResource NfSecondaryBtn}"
-                                                Margin="0,0,8,0"
-                                                Tag="{Binding RepoUrl}"
-                                                Click="OpenRepoButton_Click" />
-                                        <Button Content="{Binding ActionButtonText}"
-                                                Style="{StaticResource NfPrimaryBtn}"
-                                                MinWidth="96"
-                                                IsEnabled="{Binding CanAct}"
-                                                Tag="{Binding}"
-                                                Click="InstallOrUpdateButton_Click" />
-                                    </StackPanel>
+                                    <!-- Card Footer: Type Tag + Actions -->
+                                    <Grid Grid.Row="2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0" Text="{Binding Type}" FontFamily="Consolas" FontSize="10.5" Foreground="#64748B" VerticalAlignment="Center" />
+
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                            <Button Content="GitHub"
+                                                    Style="{StaticResource NfSecondaryBtn}"
+                                                    FontSize="11.5"
+                                                    Padding="9,5"
+                                                    Margin="0,0,6,0"
+                                                    Tag="{Binding RepoUrl}"
+                                                    Click="OpenRepoButton_Click" />
+                                            <Button Content="{Binding ActionButtonText}"
+                                                    Style="{StaticResource NfActionBtn}"
+                                                    MinWidth="76"
+                                                    IsEnabled="{Binding CanAct}"
+                                                    Tag="{Binding}"
+                                                    Click="InstallOrUpdateButton_Click" />
+                                        </StackPanel>
+                                    </Grid>
                                 </Grid>
                             </Border>
                         </DataTemplate>
