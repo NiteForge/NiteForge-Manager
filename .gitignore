@@ -1,0 +1,5 @@
+bin/
+obj/
+*.pext
+*.user
+.vs/

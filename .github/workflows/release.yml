@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build & Package
+        id: pkg
+        shell: pwsh
+        run: |
+          .\build.ps1 -Configuration Release
+          $pext = Get-ChildItem -Filter "NiteForgeManager_v*.pext" | Select-Object -First 1
+          $hash = (Get-FileHash $pext.FullName -Algorithm SHA256).Hash
+          Set-Content -Path "SHA256SUMS.txt" -Value "$hash  $($pext.Name)" -Encoding UTF8
+          echo "pext=$($pext.Name)" >> $env:GITHUB_OUTPUT
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ steps.pkg.outputs.pext }}
+            SHA256SUMS.txt
+          generate_release_notes: true
