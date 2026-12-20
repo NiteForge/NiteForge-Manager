@@ -2,6 +2,11 @@
 
 All notable changes to **NiteForge Manager** will be documented in this file.
 
+## [1.0.3] - 2026-12-20
+
+### Fixed
+- Pass `--installext "<path>"` to `Playnite.DesktopApp.exe` so Playnite opens its native extension/theme installation prompt directly instead of only focusing the running window.
+
 ## [1.0.2] - 2026-12-20
 
 ### Changed

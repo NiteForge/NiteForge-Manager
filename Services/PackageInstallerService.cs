@@ -112,11 +112,11 @@ namespace NiteForgeManager.Services
             var playniteExe = Process.GetCurrentProcess().MainModule?.FileName;
             if (!string.IsNullOrEmpty(playniteExe) && File.Exists(playniteExe))
             {
-                Logger.Info($"NiteForge Manager: launching Playnite installer for {packagePath}");
+                Logger.Info($"NiteForge Manager: launching Playnite installer (--installext) for {packagePath}");
                 Process.Start(new ProcessStartInfo
                 {
                     FileName = playniteExe,
-                    Arguments = $"\"{packagePath}\"",
+                    Arguments = $"--installext \"{packagePath}\"",
                     UseShellExecute = false
                 });
             }
