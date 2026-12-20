@@ -68,11 +68,28 @@ namespace NiteForgeManager
                         names += $" (+{updates.Count - 3})";
                     }
 
-                    PlayniteApi.Notifications.Add(new NotificationMessage(
-                        "niteforge-updates-available",
-                        $"NiteForge: {updates.Count} update{(updates.Count == 1 ? "" : "s")} available ({names}). Open NiteForge Manager in the sidebar to update.",
-                        NotificationType.Info,
-                        () => OpenManagerWindowFallback()));
+                    Logger.Info($"NiteForge Manager: {updates.Count} update(s) available ({names}).");
+                    var msg = $"NiteForge: {updates.Count} update{(updates.Count == 1 ? "" : "s")} available ({names}). Open NiteForge Manager in the sidebar to update.";
+
+                    Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
+                    {
+                        try
+                        {
+                            PlayniteApi.Notifications.Add(new NotificationMessage(
+                                "niteforge-updates-available",
+                                msg,
+                                NotificationType.Info,
+                                () => OpenManagerWindowFallback()));
+                        }
+                        catch (Exception uiEx)
+                        {
+                            Logger.Warn(uiEx, "NiteForge Manager: failed to post update notification.");
+                        }
+                    }));
+                }
+                else
+                {
+                    Logger.Info($"NiteForge Manager: startup check complete ({items.Count} catalog items, 0 updates).");
                 }
             }
             catch (Exception ex)

@@ -28,7 +28,17 @@ namespace NiteForgeManager.Views
             this.plugin = plugin;
             AddonsList.ItemsSource = visibleItems;
             LoadHeaderLogo();
-            Loaded += async (_, __) => await RefreshCatalogAsync();
+            Loaded += async (_, __) =>
+            {
+                try
+                {
+                    await RefreshCatalogAsync();
+                }
+                catch (Exception ex)
+                {
+                    Logger.Error(ex, "NiteForge Manager: unhandled error in Loaded handler.");
+                }
+            };
         }
 
         private void LoadHeaderLogo()

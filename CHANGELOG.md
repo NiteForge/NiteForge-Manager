@@ -2,6 +2,12 @@
 
 All notable changes to **NiteForge Manager** will be documented in this file.
 
+## [1.0.1] - 2026-12-20
+
+### Fixed
+- Dispatched startup update notifications (`PlayniteApi.Notifications.Add`) safely onto the WPF UI thread (`Application.Current.Dispatcher.BeginInvoke`) to prevent a CLR crash (`0xc0000409`) when updates are detected on startup.
+- Added defensive exception handling around the sidebar view `Loaded` async handler and detailed startup check logging.
+
 ## [1.0.0] - 2026-12-20
 
 ### Added
